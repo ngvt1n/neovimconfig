@@ -1,5 +1,7 @@
 local overrides = require("configs.overrides")
 return {
+  { "nvchad/ui",                  
+  url = "https://github.com/ngvt1n/ui", branch = "tin" },
   {
     "sahilsehwag/macrobank.nvim",
     opts = {
