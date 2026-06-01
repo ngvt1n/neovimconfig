@@ -6,16 +6,17 @@
 local M = {}
 
 local highlights = require "highlights"
-local overrides = require("configs.ochadrc")
 
 M = {
   ui = {
-    statusline = overrides.statusline,
-    tabufline = overrides.tabufline,
-    cmp = {
-      style = "default", -- default/flat_light/flat_dark/atom/atom_colored
-      format_colors = { lsp = true, icon = "󱓻" },
-      icons_left = true,
+    statusline = {
+      theme = "default", -- default/vscode/vscode_colored/minimal
+      separator_style = "round",
+      order = { "sky", "cwd", "git", "%=", "lsp_msg", "diagnostics", "%=", "lsp", "cursor", "clock", "copilot" },
+    },
+    tabufline = {
+      lazyload = false,
+      order = { 'faces', 'spinner', 'buffers', 'tabs' },
     },
     telescope = { style = "borderless" },
   },
@@ -26,7 +27,7 @@ M = {
     highlight = { hex = true, lspvars = true },
   },
   base46 = {
-    theme = require("ui.stl.theme")(), -- base16, tokyonight, onedark, gruvbox, catppuccino
+    theme = require("ui.theme"), -- base16, tokyonight, onedark, gruvbox, catppuccino
     transparency = false,
     hl_override = highlights.override,
     hl_add = highlights.add,
