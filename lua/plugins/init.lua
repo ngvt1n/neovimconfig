@@ -288,8 +288,8 @@ return {
   {
     "nvim-treesitter/nvim-treesitter",
     branch = "main",
-    -- dependencies = { 'nvim-treesitter/nvim-treesitter-textobjects'},
-    opts = overrides.treesitter
+    cmd = { "TSInstall" },
+    opts = require("configs.treesitter")
   },
   {
     "nvim-tree/nvim-tree.lua",
