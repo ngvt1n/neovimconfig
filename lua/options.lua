@@ -30,6 +30,8 @@ Remove-Alias -Force -ErrorAction SilentlyContinue tee;
 end
 g.vimtex_imaps_enabled = 0
 
+-- o.winborder = [[✀,─,x,│,╯,─,x,│]]
+
 g.loaded_matchparen = 1
 g.matchup_matchparen_deferred = 1
 g.matchup_matchparen_hi_surround_always = 1
