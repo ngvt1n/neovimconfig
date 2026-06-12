@@ -60,6 +60,11 @@ M = {
       -- "marksman",
     },
   },
+  term = {
+    float = { border = {'✀','-','\\','|','/','-','\\','|'} },
+    base46_colors = true,
+  },
+
 }
 
 return M
