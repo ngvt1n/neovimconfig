@@ -14,9 +14,9 @@ return {
     },
   },
 
-  -- dev = {
-  --   path = '~/Documents/Code/Projects/nvim-projects/'
-  -- },
+  dev = {
+    path = '~/Documents/Code/Projects/nvim-projects/'
+  },
 
   performance = {
     cache = {
