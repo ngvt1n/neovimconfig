@@ -12,25 +12,12 @@ o.shiftwidth = 2
 o.tabstop = 2
 o.fileformat = "unix"
 -- o.number = false
+o.cursorlineopt = "both"
+o.winborder='single'
+o.pumborder='single'
 
-if vim.fn.has("win64") then
-  o.shell = "pwsh.exe"
-  o.shellcmdflag = [[
--NoLogo -NoProfile 
--ExecutionPolicy RemoteSigned 
--Command [Console]::InputEncoding=[Console]::OutputEncoding=[System.Text.Encoding]::UTF8;
-$PSDefaultParameterValues['Out-File:Encoding']='utf8';
-$PSStyle.OutputRendering='plaintext';
-Remove-Alias -Force -ErrorAction SilentlyContinue tee;
-]]
-  o.shellredir = "2>&1 | Out-File -Encoding UTF8 %s; exit $LastExitCode"
-  o.shellpipe = "2>&1 | Out-File -Encoding UTF8 %s; exit $LastExitCode"
-  o.shellquote = ""
-  o.shellxquote = ""
-end
-g.vimtex_imaps_enabled = 0
-
--- o.winborder = [[✀,─,x,│,╯,─,x,│]]
+-- o.fillchars = 'eob:~,vert:║,horiz:═,stl:═,'
+o.fillchars = 'eob:~,vert:(,horiz:╭,stl:╭,'
 
 g.loaded_matchparen = 1
 g.matchup_matchparen_deferred = 1

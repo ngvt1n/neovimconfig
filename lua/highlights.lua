@@ -99,8 +99,12 @@ M.add = {
   St_CopilotDisabled = { bg = "black", fg = "red" },
   CmpItemKindCopilot = { bg = "vibrant_green", fg = "black" },
   DiagnosticUnnecessary = { fg = "purple", italic = true },
-  IblIndent = { fg = "one_bg" },
-  CursorLine = { bg = "white" },
+  IblScope = { fg = "light_grey" },
+  CursorLine = { bg = { "black", "white", 7 } },
+  WinSeparator = {
+    fg = { "black", "green", 50 },
+  },
+  -- CursorLineNr = { bg = { "black", "yellow", 15 } },
 }
 
 return M
