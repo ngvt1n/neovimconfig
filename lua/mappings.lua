@@ -114,3 +114,17 @@ map("n", "<Leader>L",
 map({'n', 'i'}, '<A-S-i>', function()
   os.execute('start wt -d "' .. vim.fn.getcwd() .. '"')
 end)
+
+-- buffer stuff
+map({'n', 'i'}, '<A-S-b>', function()
+  local buf_filename = vim.api.nvim_buf_get_name(0):gsub('\\', '/')
+  local buf_filepath = buf_filename:gsub('/.*$', '')
+  os.execute('start wt -d "' .. buf_filepath .. '" nvim ' .. buf_filename)
+end, { desc = "Open buffer in new window"})
+
+map('n', '<A-S-Left>', function () require("nvchad.tabufline").move_buf(-1) end)
+map('n', '<A-S-Right>', function () require("nvchad.tabufline").move_buf(1) end)
+unmap({ "n", "x" }, "<leader>fm")
+map({ "n", "x" }, "<leader>fm", function()
+  require("conform").format()
+end, { desc = "general format file" })
