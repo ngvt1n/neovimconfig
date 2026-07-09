@@ -28,5 +28,6 @@ return {
     "glsl",
     ---
     "diff",
+    "json",
   },
 }
