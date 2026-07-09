@@ -11,13 +11,14 @@ o.number = false
 o.shiftwidth = 2
 o.tabstop = 4
 o.fileformat = "unix"
+o.isf = "@,48-57,/,\\,.,-,_,+,,,#,$,%,{,},[,],@-@,!,~,=,("
 -- o.number = false
 o.cursorlineopt = "both"
 o.winborder='single'
 o.pumborder='single'
 
 -- o.fillchars = 'eob:~,vert:║,horiz:═,stl:═,'
-o.fillchars = 'eob:~,vert:(,horiz:╭,stl:╭,'
+o.fillchars = 'eob:~,vert:(,horiz:╭'
 
 g.loaded_matchparen = 1
 g.matchup_matchparen_deferred = 1
