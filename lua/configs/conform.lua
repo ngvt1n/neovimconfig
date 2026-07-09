@@ -1,7 +1,8 @@
 local options = {
   formatters_by_ft = {
-    tsx = { "biome "},
-    ts = { "biome " },
+    json = { "biome" },
+    typescriptreact = { "biome" },
+    typescript = { "biome" },
     css = { "biome" },
     html = { "biome" },
     json = { "biome" },
@@ -16,8 +17,37 @@ local options = {
       command = "clang-format",
       args = '--style="{BasedOnStyle: llvm, UseTab: Always, IndentWidth: 4, TabWidth: 4}"',
     },
+    biome = {
+      command = "bun",
+      stdin = true,
+      args = function(self, ctx)
+        if self:cwd(ctx) then
+          return { "run", "biome", "format", "--stdin-file-path", "$FILENAME" }
+        end
+        -- only when biome.json{,c} don't exist
+        return {
+          "run",
+          "biome",
+          "format",
+          "--stdin-file-path",
+          "$FILENAME",
+          "--indent-style",
+          vim.bo[ctx.buf].expandtab and "space" or "tab",
+          "--indent-width",
+          ctx.shiftwidth,
+        }
+      end,
+      cwd = require('conform.util').root_file({
+        "biome.json",
+        "biome.jsonc",
+        ".biome.json",
+        ".biome.jsonc",
+      }),
+    },
   },
-
+  default_format_opts = {
+    lsp_format = "never",
+  }
   -- format_on_save = {
   --   -- These options will be passed to conform.format()
   --   timeout_ms = 500,
