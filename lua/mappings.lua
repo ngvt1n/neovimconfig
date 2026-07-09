@@ -139,3 +139,7 @@ end, { desc = "Open buffer in new window"})
 
 map('n', '<A-S-Left>', function () require("nvchad.tabufline").move_buf(-1) end)
 map('n', '<A-S-Right>', function () require("nvchad.tabufline").move_buf(1) end)
+unmap({ "n", "x" }, "<leader>fm")
+map({ "n", "x" }, "<leader>fm", function()
+  require("conform").format()
+end, { desc = "general format file" })
