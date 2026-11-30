@@ -5,12 +5,13 @@ local options = {
     typescript = { "biome" },
     css = { "biome" },
     html = { "biome" },
-    json = { "biome" },
-    lua = { "lua_ls" },
+    lua = { "lua_ls", lsp_format = "fallback" },
     java = { "clang-format" },
     cpp = { "clang-format" },
     c = { "clang-format-c" },
-    python = { "ruff_format" }
+    python = { "ruff_format" },
+    vhdl = { "vsg", "vhdl-style-guide"},
+    vhd = { "vsg", "vhdl-style-guide"}
   },
   formatters = {
     ["clang-format-c"] = {
