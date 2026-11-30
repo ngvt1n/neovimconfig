@@ -17,8 +17,15 @@ o.cursorlineopt = "both"
 o.winborder='single'
 o.pumborder='single'
 
+-- o.statuscolumn="%@NumCb@%l%#HLname#▞%@SignCb@%s%T "
+o.statuscolumn="▞%@SignCb@%s%T%@NumCb@%l%T  "
+-- o.statuscolumn="%@SignCb@%s%T"
+
 -- o.fillchars = 'eob:~,vert:║,horiz:═,stl:═,'
-o.fillchars = 'eob:~,vert:(,horiz:╭'
+o.fillchars = 'eob:~,horiz:╭'
+o.fillchars = 'eob:░,vert:▞'
+
+o.signcolumn = 'auto'
 
 g.loaded_matchparen = 1
 g.matchup_matchparen_deferred = 1
