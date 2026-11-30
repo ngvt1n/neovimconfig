@@ -19,6 +19,7 @@ o.pumborder='single'
 
 -- o.fillchars = 'eob:~,vert:║,horiz:═,stl:═,'
 o.fillchars = 'eob:~,vert:(,horiz:╭'
+o.fillchars = 'eob:▞,vert:(,horiz:,'
 
 g.loaded_matchparen = 1
 g.matchup_matchparen_deferred = 1
