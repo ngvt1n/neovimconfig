@@ -172,9 +172,6 @@ return {
   },
   {
     "CopilotC-Nvim/CopilotChat.nvim",
-    lazy = false,
-    -- branch = "main",
-    -- commit = "d23a3ca9",
     keys = {
       { ",,", "<cmd>CopilotChatToggle<cr>", mode = { "n", "v" }, desc = "CopilotChat - Toggle" },
     },
@@ -209,9 +206,9 @@ return {
   {
     "zbirenbaum/copilot.lua",
     cmd = { "Copilot" },
-    config = function()
-      require("copilot").setup(overrides.copilot)
-    end,
+    -- config = function()
+    --   require("copilot").setup(overrides.copilot)
+    -- end,
   },
   {
     "iamcco/markdown-preview.nvim",
