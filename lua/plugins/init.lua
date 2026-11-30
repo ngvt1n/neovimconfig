@@ -1,6 +1,16 @@
-local projects = "~/Documents/Code/Projects/nvim-projects/"
+-- local projects = "~/Documents/Code/Projects/nvim-projects/"
 local overrides = require "configs.overrides"
 return {
+  -- {
+  --   "davidgranstrom/nvim-markdown-preview",
+  --   cmd = "MarkdownPreview"
+  -- },
+  {
+    'brianhuster/live-preview.nvim',
+    dependencies = {
+      -- You can choose one of the following pickers
+      'nvim-telescope/telescope.nvim', }
+  },
   -- { "michaeljsmith/vim-indent-object", lazy = false },
   { -- when specifying local dependencies, set both name and dev?
     "nvim-lua/plenary.nvim",
@@ -205,6 +215,7 @@ return {
   },
   {
     "iamcco/markdown-preview.nvim",
+    -- enabled = false,
     cmd = { "MarkdownPreviewToggle", "MarkdownPreview", "MarkdownPreviewStop" },
     build = "cd app && npm install && git restore .",
     init = function()
