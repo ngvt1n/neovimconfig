@@ -333,6 +333,26 @@ M.blankline = {
 
 local cmp = require("cmp")
 M.cmp = {
+  filetypes = {
+    typst = {
+      sources = {
+        {
+          name = "buffer",
+          option = {
+            keyword_pattern = "[[:alpha:]_][[:alnum:]_-]*"
+          }
+        },
+        { name = "luasnip" },
+        { name = "copilot" },
+        { name = "nvim_lsp" },
+      }
+    },
+    lua = {
+      sources = {
+        { name = "nvim_lua" },
+      }
+    },
+  },
   sources = {
     {
       name = "buffer",
@@ -344,7 +364,6 @@ M.cmp = {
     { name = "luasnip" },
     { name = "copilot" },
     { name = "nvim_lsp" },
-    { name = "nvim_lua" },
     { name = "async_path" },
   },
   mapping = {
