@@ -15,9 +15,33 @@ M.get_visual = function(_, parent)
     return sn(nil, i(1))
   end
 end
+
+local MATH_NODES = {
+  math = true,
+  formula = true,
+  string = true
+}
+local typst_mathzone = function()
+  local node = vim.treesitter.get_node()
+  while node do
+    if MATH_NODES[node:type()] then
+      return true
+    end
+    node = node:parent()
+  end
+end
+
 M.in_mathzone = function()
-    local file_ext = vim.fn.expand('%:e')
-    return (file_ext == "md") and require("nabla.utils").in_mathzone()
+  local file_ext = vim.fn.expand('%:e')
+
+  return (file_ext == "md") and require("nabla.utils").in_mathzone()
+      or (file_ext == "typ") and typst_mathzone()
+end
+
+M.in_textzone = function()
+  local file_ext = vim.fn.expand('%:e')
+
+  return (file_ext == "typ") and (vim.treesitter.get_node() or false):type() == "string"
 end
 
 M.cc = { -- types

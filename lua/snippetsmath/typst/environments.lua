@@ -1,12 +1,12 @@
 local ls = require "luasnip"
 local s = ls.snippet
-local sn = ls.snippet_node
+-- local sn = ls.snippet_node
 local t = ls.text_node
 local i = ls.insert_node
 local f = ls.function_node
 local d = ls.dynamic_node
 local fmta = require("luasnip.extras.fmt").fmta
-local rep = require("luasnip.extras").rep
+-- local rep = require("luasnip.extras").rep
 local utils = require "snippets.functions"
 local get_visual = utils.get_visual
 local in_mathzone = utils.in_mathzone
@@ -38,11 +38,13 @@ return {}, {
     { condition = -line_begin - in_mathzone }
   ),
   s("mm",
-    fmta("<>$<>$", {
-      f(function(_, snip)
-        return snip.captures[1]
-      end),
-      d(1, get_visual),
-    })
+  {
+    f(function(_, snip)
+      return snip.captures[1]
+    end),
+    f(function() return in_mathzone() and '"' or '$' end),
+    d(1, get_visual),
+    f(function() return in_mathzone() and '"' or '$' end),
+  }
   ),
 }

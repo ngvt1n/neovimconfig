@@ -3,7 +3,7 @@ local s = ls.snippet
 local t = ls.text_node
 
 return {}, {
-  s({ trig = ";N", dscr = "\\nabla" }, { t "∇ " }),
+  s({ trig = ";N", dscr = "\\nabla" }, { t "∇" }),
   s({ trig = ";a", dscr = "\\alpha" }, { t "α" }),
   s({ trig = ";b", dscr = "\\beta" }, { t "β" }),
   s({ trig = ";g", dscr = "\\gamma" }, { t "γ" }),
@@ -31,7 +31,7 @@ return {}, {
   s({ trig = ";S", dscr = "\\Sigma" }, { t "Σ" }),
   s({ trig = ";t", dscr = "\\tau" }, { t "τ" }),
   s({ trig = ";f", dscr = "\\phi" }, { t "ϕ" }),
-  s({ trig = ";vf", dscr = "\\varphi" }, { t "φ " }),
+  s({ trig = ";vf", dscr = "\\varphi" }, { t "φ" }),
   s({ trig = ";F", dscr = "\\Phi" }, { t "Φ" }),
   s({ trig = ";c", dscr = "\\chi" }, { t "χ" }),
   s({ trig = ";p", dscr = "\\psi" }, { t "ψ" }),
