@@ -178,13 +178,13 @@ return {
     keys = {
       { ",,", "<cmd>CopilotChatToggle<cr>", mode = { "n", "v" }, desc = "CopilotChat - Toggle" },
     },
-    -- cmd = { "CopilotChat", "CopilotChatToggle" },
-    -- dependencies = {
-    --   { "zbirenbaum/copilot.lua" },
-    --   { "nvim-lua/plenary.nvim" }, -- for curl, log wrapper
-    --   { "nvim-treesitter/nvim-treesitter" },
-    -- },
-    -- opts = overrides.copilotchat,
+    dependencies = {
+      { "nvim-lua/plenary.nvim", branch = "master" },
+    },
+    build = "make tiktoken",
+    opts = {
+      -- See Configuration section for options
+    },
   },
   {
     "lewis6991/gitsigns.nvim",
