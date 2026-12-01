@@ -64,7 +64,8 @@ M.gitsigns = {
 
     -- Text object
     map({ 'o', 'x' }, 'ih', gitsigns.select_hunk)
-  end
+  end,
+  numhl = true,
 }
 
 M.autopairs = {
