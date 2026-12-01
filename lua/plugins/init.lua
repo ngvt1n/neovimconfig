@@ -19,7 +19,7 @@ return {
     -- enabled = false,
     event = "User FilePost",
     opts = {
-      width = 70
+      width = 50
     }
   },
   {
