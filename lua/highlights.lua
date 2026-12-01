@@ -41,11 +41,15 @@ M.override = {
   -- CmpBorder = { fg = "black", bg = "blue" },
   FloatBorder = { bg = {"black", "pink", 20} },
   Float = { bg = {"black", "pink", 20} },
+  -- CursorLineNr = { bg = { "black", "yellow", 15 } },
+  LineNr = { fg = { "black", "red", 20 } },
+  CursorLineNr = { fg = {"black", "red", 50 }},
 }
 
 ---@type HLTable
 M.add = {
-  ["@markup.yellow.typst"] = { fg = "yellow", italic = true },
+  ["@markup.yellow.typst"] = { fg = "yellow" },
+  ["@markup.yitalic.typst"] = { fg = "yellow", italic = true },
   ["@latex.outer"] = { fg = "yellow", bg = { "black", "yellow", 5 }, italic = true },
   texCmd = { fg = "yellow" },
   texCmdEnv = { fg = "yellow" },
@@ -102,11 +106,8 @@ M.add = {
   CmpItemKindCopilot = { bg = "vibrant_green", fg = "black" },
   DiagnosticUnnecessary = { fg = "purple", italic = true },
   IblScope = { fg = "light_grey" },
-  CursorLine = { bg = { "black", "white", 7 } },
-  WinSeparator = {
-    fg = { "black", "green", 50 },
-  },
-  -- CursorLineNr = { bg = { "black", "yellow", 15 } },
+  CursorLine = { bg = { "black", "red", 7 } },
+  WinSeparator = { fg = { "black", "green", 50 }, },
 }
 
 return M
